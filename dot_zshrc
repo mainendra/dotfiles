@@ -57,7 +57,7 @@ antidote() {
 }
 
 # regenerate the static bundle only if the plugin list changed
-if [[ ! -s ~/.zsh_plugins.zsh || ~/.zsh_plugins.txt -nt ~/.zsh_plugins.zsh ]]; then
+if [[ ! -s ~/.zsh_plugins.zsh || ~/.zsh_plugins.txt -nt ~/.zsh_plugins.zsh || ! -d ~/Library/Caches/antidote/github.com/romkatv/zsh-defer ]]; then
     antidote bundle <~/.zsh_plugins.txt >| ~/.zsh_plugins.zsh
     zcompile ~/.zsh_plugins.zsh
 fi
