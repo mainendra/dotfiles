@@ -6,7 +6,7 @@ require('util').pack_add('nvim-mini/mini.nvim')
 
 require('mini.ai').setup()
 require('mini.align').setup()
-require('mini.basics').setup({ options = { extra_ui = true } })
+require('mini.basics').setup({ options = { extra_ui = true }, mappings = { windows = true } })
 require('mini.bracketed').setup()
 
 local miniclue = require('mini.clue')
@@ -21,7 +21,6 @@ miniclue.setup({
   },
 })
 
-require('mini.comment').setup()
 require('mini.completion').setup()
 require('mini.cursorword').setup()
 require('mini.diff').setup()

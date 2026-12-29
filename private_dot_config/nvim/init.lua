@@ -4,6 +4,9 @@ if vim.fn.isdirectory('/opt/homebrew/bin') == 1 then
   vim.env.PATH = '/opt/homebrew/bin:/opt/homebrew/sbin:' .. vim.env.PATH
 end
 
+-- Cache compiled Lua modules
+vim.loader.enable()
+
 -- Leader keys (must be set before any keymaps)
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '

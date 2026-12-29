@@ -30,13 +30,13 @@ vim.api.nvim_create_autocmd('LspAttach', {
     local function lmap(lhs, rhs, desc)
       map('n', lhs, rhs, { silent = true, buffer = ev.buf, desc = desc })
     end
-    lmap('=', function() vim.lsp.buf.format({ async = true }) end, 'Format buffer')
+    lmap('<Leader>lf', function() vim.lsp.buf.format({ async = true }) end, 'Format buffer')
     lmap('gd', vim.lsp.buf.definition, 'Go to definition')
     lmap('<Leader>ld', vim.diagnostic.open_float, 'Line diagnostics')
   end,
 })
 
-require('lsp').setup()
+require('lsp')
 
 -- UI plugins (loaded synchronously for colorscheme)
 require('plugins.ui')
