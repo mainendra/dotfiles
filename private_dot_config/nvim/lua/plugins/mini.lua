@@ -102,7 +102,7 @@ map('n', '<Leader>fh', '<cmd>Pick git_hunks<CR>', { silent = true, desc = 'Pick 
 map('n', '<Leader>fv', '<cmd>Pick git_files<CR>', { silent = true, desc = 'Pick git files' })
 map('n', '<Leader>fk', '<cmd>Pick keymaps<CR>', { silent = true, desc = 'Pick keymaps' })
 map('n', '<Leader>fc', function()
-  MiniPick.builtin.files(nil, { source = { cwd = '~/.config' } })
+  require('mini.pick').builtin.files(nil, { source = { cwd = '~/.config' } })
 end, { silent = true, desc = 'Pick config files' })
 
 -- File explorer (toggle)

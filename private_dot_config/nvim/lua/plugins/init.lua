@@ -49,10 +49,10 @@ end)
 
 -- Pack management commands
 vim.api.nvim_create_user_command('PackClean', function()
-  local unused = vim.iter(vim.pack.get())
-    :filter(function(plugin) return not plugin.active end)
-    :map(function(plugin) return plugin.spec.name end)
-    :totable()
+  local unused = {} ---@type string[]
+  for _, plugin in ipairs(vim.pack.get()) do
+    if not plugin.active then table.insert(unused, plugin.spec.name) end
+  end
 
   if vim.tbl_isempty(unused) then
     vim.notify('No unused plugins found.')

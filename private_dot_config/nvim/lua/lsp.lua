@@ -50,3 +50,11 @@ vim.lsp.config('vtsls', {
 vim.lsp.config('tailwindcss', {
   filetypes = { 'html', 'css', 'scss', 'less', 'javascript', 'javascriptreact', 'typescript', 'typescriptreact', 'svelte', 'vue', 'astro' },
 })
+-- Neovim has no detection for lspconfig's default compound filetypes
+-- (markdown.mdx, yaml.docker-compose, ...), which makes :checkhealth warn.
+vim.lsp.config('marksman', {
+  filetypes = { 'markdown' },
+})
+vim.lsp.config('yamlls', {
+  filetypes = { 'yaml' },
+})

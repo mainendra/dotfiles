@@ -1,7 +1,7 @@
 -- Editor options
 -- Only options that differ from Neovim defaults are set here
 
-local opt = vim.opt
+local opt = vim.o
 local indent = 4
 
 -- Indentation
